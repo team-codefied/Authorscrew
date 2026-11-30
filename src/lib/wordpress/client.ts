@@ -26,6 +26,9 @@ type Query = Record<string, string | number | boolean | undefined>;
 export async function wpFetch<T>(path: string, query: Query = {}, tags: string[] = []): Promise<{ data: T; total: number; totalPages: number }> {
   const url = new URL(`${WP_API_URL}/${path}`);
   for (const [k, v] of Object.entries(query)) if (v !== undefined) url.searchParams.set(k, String(v));
+  // The address changes every minute so that a cache in front of WordPress (the host's CDN), or an
+  // old entry in the Next.js data cache, can never keep answering with an outdated list of posts.
+  url.searchParams.set("cb", String(Math.floor(Date.now() / 60_000)));
 
   let res: Response;
   try {
