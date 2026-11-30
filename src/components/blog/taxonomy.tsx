@@ -6,7 +6,7 @@ import { fetchCategories, fetchCategoryBySlug, fetchPostsByCategory, fetchPostsB
 import { duringBuild, WpError } from "@/lib/wordpress/client";
 import { decodeEntities, toText, truncate } from "@/lib/wordpress/html";
 import { breadcrumbLd, JsonLd } from "./JsonLd";
-import { ArticleGrid, CategoryNav, EmptyState, ListingSection, Pagination } from "./Listing";
+import { ArticleGrid, EmptyState, ListingSection, Pagination } from "./Listing";
 
 export type Kind = "category" | "tag";
 
@@ -55,17 +55,11 @@ export async function TermView({ kind, slug, page = 1 }: { kind: Kind; slug: str
   const name = decodeEntities(term.name);
   const base = `/blog/${kind}/${term.slug}`;
 
-  const [result, categories] = await Promise.all([
-    duringBuild(
-      () => api[kind].posts(term.id, page, PAGE_SIZE),
-      { items: [], total: 0, totalPages: 0 },
-    ).catch((error) => {
-      // WordPress answers 400 for a page number past the end.
-      if (error instanceof WpError && error.status === 400) notFound();
-      throw error;
-    }),
-    fetchCategories().catch(() => []),
-  ]);
+  const result = await duringBuild(() => api[kind].posts(term.id, page, PAGE_SIZE), { items: [], total: 0, totalPages: 0 }).catch((error) => {
+    // WordPress answers 400 for a page number past the end.
+    if (error instanceof WpError && error.status === 400) notFound();
+    throw error;
+  });
   if (page > 1 && !result.items.length) notFound();
 
   return (
@@ -80,7 +74,6 @@ export async function TermView({ kind, slug, page = 1 }: { kind: Kind; slug: str
         {page > 1 && <p className="mt-4 text-sm font-semibold text-amber">Page {page}</p>}
       </PageHero>
       <ListingSection>
-        <CategoryNav categories={categories} active={kind === "category" ? term.slug : "none"} />
         {result.items.length ? (
           <>
             <h2 className="sr-only">Articles in {name}</h2>

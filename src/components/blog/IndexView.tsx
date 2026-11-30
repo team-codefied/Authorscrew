@@ -1,17 +1,12 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/Decor";
 import { getListing } from "@/lib/articles";
-import { fetchCategories } from "@/lib/wordpress/api";
 import { absoluteUrl, breadcrumbLd, JsonLd } from "./JsonLd";
-import { ArticleGrid, CategoryNav, EmptyState, ListingSection, Pagination } from "./Listing";
+import { ArticleGrid, EmptyState, ListingSection, Pagination } from "./Listing";
 
 /** The /blog listing, shared by page 1 and the numbered pages. */
 export async function IndexView({ page }: { page: number }) {
-  const [{ articles, totalPages }, categories] = await Promise.all([
-    getListing(page),
-    // The category filter is optional: the articles still show if it cannot be loaded.
-    fetchCategories().catch(() => []),
-  ]);
+  const { articles, totalPages } = await getListing(page);
   if (page > totalPages) notFound();
 
   return (
@@ -36,7 +31,6 @@ export async function IndexView({ page }: { page: number }) {
       </PageHero>
 
       <ListingSection>
-        <CategoryNav categories={categories} />
         {articles.length === 0 ? (
           <EmptyState />
         ) : (

@@ -2,29 +2,6 @@ import Link from "next/link";
 import { BlogCard } from "@/components/BlogCard";
 import { Container, LinkButton } from "@/components/ui";
 import type { ArticleCard } from "@/lib/articles";
-import type { WpTerm } from "@/lib/wordpress/types";
-import { decodeEntities } from "@/lib/wordpress/html";
-
-export function CategoryNav({ categories, active }: { categories: WpTerm[]; active?: string }) {
-  const items = categories.filter((c) => c.slug !== "uncategorized" && (c.count ?? 0) > 0);
-  if (!items.length) return null;
-  const chip = (on: boolean) =>
-    `inline-block rounded-full px-4 py-2 text-sm font-semibold ring-1 transition ${on ? "bg-navy text-white ring-navy" : "bg-white text-navy ring-slate-200 hover:-translate-y-0.5 hover:bg-navy hover:text-white"}`;
-  return (
-    <nav aria-label="Blog categories" className="mb-10">
-      <ul className="flex flex-wrap justify-center gap-2.5">
-        <li><Link href="/blog" className={chip(!active)} aria-current={active ? undefined : "page"}>All articles</Link></li>
-        {items.map((c) => (
-          <li key={c.id}>
-            <Link href={`/blog/category/${c.slug}`} className={chip(active === c.slug)} aria-current={active === c.slug ? "page" : undefined}>
-              {decodeEntities(c.name)}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
 
 export function ArticleGrid({ posts }: { posts: ArticleCard[] }) {
   return (
