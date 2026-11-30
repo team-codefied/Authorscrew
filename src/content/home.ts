@@ -180,9 +180,9 @@ export const faq = {
 };
 
 export const blogPreview = [
-  { title: "Hybrid Publishing: A Complete Guide for Authors in 2026", href: "/blogs/hybrid-publishing-guide" },
-  { title: "Book Cover Dimensions: How to Use the KDP Cover Size Calculator", href: "/blogs/kdp-size-book-cover-dimensions-calculator" },
-  { title: "How to Write a Short Story: A Complete Step-by-Step Guide", href: "/blogs/how-to-write-a-short-story-2026-guide" },
+  { title: "Hybrid Publishing: A Complete Guide for Authors in 2026", href: "/blog/hybrid-publishing-guide" },
+  { title: "Book Cover Dimensions: How to Use the KDP Cover Size Calculator", href: "/blog/kdp-size-book-cover-dimensions-calculator" },
+  { title: "How to Write a Short Story: A Complete Step-by-Step Guide", href: "/blog/how-to-write-a-short-story-2026-guide" },
 ];
 
 export const finalCta = {

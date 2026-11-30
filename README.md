@@ -19,6 +19,8 @@ In development with no keys set, form submissions are logged to the terminal and
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin, used for sitemap, metadata and structured data |
 | `SMTP_HOST` / `SMTP_PORT` | Hostinger SMTP server (`smtp.hostinger.com`, `465`); use `smtp.titan.email` if the mailbox is Titan email (check the domain MX records) |
 | `SMTP_USER` / `SMTP_PASS` | The Hostinger mailbox address and its password; mail is sent from this mailbox |
+| `WORDPRESS_API_URL` | WordPress REST API that feeds the blog |
+| `WORDPRESS_WEBHOOK_SECRET` | Shared secret for `/api/revalidate` |
 | `FORM_TO_EMAIL` | Comma-separated recipients for every form (defaults to `SMTP_USER`) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret key |
@@ -31,6 +33,10 @@ In development with no keys set, form submissions are logged to the terminal and
 4. Optional: create a Cloudflare Turnstile widget for stronger spam protection and add its two keys.
 5. Deploy, then submit each form type once and confirm the email arrives and you land on `/thank-you`.
 6. Point the domain at Vercel. Old landing-page URLs (`/book-cover-design-2`, `/childrens-book-publishing-illustration`, `/christian-book-publishing`) redirect permanently to the new `-lp` URLs.
+
+## Blog (headless WordPress)
+
+Articles are managed at `https://cms.authorscrew.com/wp-admin` and shown at `/blog`. Setup, publishing steps and the webhook are in [docs/WORDPRESS.md](docs/WORDPRESS.md).
 
 ## Where things live
 

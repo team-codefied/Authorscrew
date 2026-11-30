@@ -23,7 +23,7 @@ export default function ThankYou() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link href="/our-services" className="rounded-lg bg-amber px-6 py-3 text-sm font-bold text-navy uppercase hover:bg-amber-dark">Explore Our Services</Link>
-          <Link href="/blogs" className="rounded-lg border border-white/50 px-6 py-3 text-sm font-bold uppercase hover:bg-white/10">Read Author Insights</Link>
+          <Link href="/blog" className="rounded-lg border border-white/50 px-6 py-3 text-sm font-bold uppercase hover:bg-white/10">Read Author Insights</Link>
         </div>
       </div>
     </section>

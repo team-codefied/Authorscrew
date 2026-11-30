@@ -8,7 +8,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { QuoteButton } from "@/components/PopupProvider";
 import { Container, LinkButton, SectionHeading, buttonClass } from "@/components/ui";
 import * as c from "@/content/home";
-import { getPost } from "@/lib/blog";
+import { getBundledCard } from "@/lib/articles";
 import { COVERS, IMG, PROCESS_ICONS } from "@/lib/img";
 import { SITE } from "@/lib/site";
 
@@ -29,7 +29,7 @@ const check = (
 const processIcons = Object.values(PROCESS_ICONS);
 
 export default function Home() {
-  const posts = c.blogPreview.map((b) => getPost(b.href.split("/").pop()!)).filter((p): p is NonNullable<typeof p> => !!p);
+  const posts = c.blogPreview.flatMap((b) => getBundledCard(b.href.split("/").pop()!) ?? []);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
