@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
+import { LiveChat } from "@/components/LiveChat";
 import { PageLoader } from "@/components/PageLoader";
 import { PopupProvider } from "@/components/PopupProvider";
 import { SITE } from "@/lib/site";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <PopupProvider>{children}</PopupProvider>
         <PageLoader />
+        <LiveChat />
       </body>
     </html>
   );
