@@ -3,14 +3,14 @@ import Link from "next/link";
 import { formatDate, type ArticleCard } from "@/lib/articles";
 
 /** `detailed` adds the category, excerpt and author used on the blog pages. */
-export function BlogCard({ post, detailed = false }: { post: ArticleCard; detailed?: boolean }) {
+export function BlogCard({ post, detailed = false, eager = false }: { post: ArticleCard; detailed?: boolean; eager?: boolean }) {
   const href = `/blog/${post.slug}`;
   const category = post.categories[0];
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-lg">
       <Link href={href} className="block aspect-[16/9] overflow-hidden bg-navy" tabIndex={-1} aria-hidden>
         {post.image ? (
-          <Image src={post.image.src} alt="" width={800} height={450} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition group-hover:scale-105" />
+          <Image src={post.image.src} alt="" loading={eager ? "eager" : undefined} width={800} height={450} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition group-hover:scale-105" />
         ) : (
           <div className="grid h-full place-items-center bg-gradient-to-br from-navy to-teal-dark p-6 text-center font-serif text-lg leading-snug text-white/90">{post.title}</div>
         )}

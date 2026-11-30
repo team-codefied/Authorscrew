@@ -50,7 +50,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 4. Fill in the SEO title and description if an SEO plugin is installed.
 5. **Publish**, or pick a future date and **Schedule**.
 
-The article appears within seconds on `/blog`. No deployment is needed. Mark a post **Stick to the top of the blog** to make it the featured article.
+The article appears within seconds on `/blog`. No deployment is needed. Mark a post **Stick to the top of the blog** to keep it first in the list.
 
 ## Webhook reference
 

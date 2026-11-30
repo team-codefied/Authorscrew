@@ -122,16 +122,13 @@ async function cardsFor(entries: IndexEntry[]): Promise<ArticleCard[]> {
   return entries.flatMap((e) => (e.wpId ? (byId.get(e.wpId) ?? []) : (getBundledCard(e.slug) ?? [])));
 }
 
-/** Blog listing: one featured article (sticky, otherwise newest) followed by a paginated grid. */
+/** Blog listing: an even grid, newest first, with any "sticky" post moved to the front. */
 export async function getListing(page: number) {
   const index = await getArticleIndex();
-  const featured = index.find((e) => e.sticky) ?? index[0];
-  const rest = index.filter((e) => e !== featured);
-  const totalPages = Math.max(1, Math.ceil(rest.length / PAGE_SIZE));
-  const slice = rest.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const cards = await cardsFor(page === 1 && featured ? [featured, ...slice] : slice);
-  const lead = page === 1 && featured && cards[0]?.slug === featured.slug ? cards[0] : null;
-  return { featured: lead, articles: lead ? cards.slice(1) : cards, totalPages };
+  const ordered = [...index].sort((a, b) => Number(!!b.sticky) - Number(!!a.sticky));
+  const totalPages = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE));
+  const articles = await cardsFor(ordered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
+  return { articles, totalPages };
 }
 
 const isoOrEmpty = (v: string) => (v && !Number.isNaN(Date.parse(v)) ? v : "");

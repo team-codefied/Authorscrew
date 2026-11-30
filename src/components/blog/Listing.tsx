@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BlogCard } from "@/components/BlogCard";
-import { Eyebrow } from "@/components/Decor";
 import { Container, LinkButton } from "@/components/ui";
-import { formatDate, type ArticleCard } from "@/lib/articles";
+import type { ArticleCard } from "@/lib/articles";
 import type { WpTerm } from "@/lib/wordpress/types";
 import { decodeEntities } from "@/lib/wordpress/html";
 
@@ -28,46 +26,12 @@ export function CategoryNav({ categories, active }: { categories: WpTerm[]; acti
   );
 }
 
-export function FeaturedArticle({ post }: { post: ArticleCard }) {
-  const href = `/blog/${post.slug}`;
-  const category = post.categories[0];
-  return (
-    <article className="reveal mb-10 grid overflow-hidden rounded-[1.75rem] bg-white shadow-[var(--shadow-lift)] ring-1 ring-slate-100 lg:grid-cols-[1.15fr_1fr]">
-      <Link href={href} tabIndex={-1} aria-hidden className="relative block min-h-60 bg-navy lg:min-h-[24rem]">
-        {post.image ? (
-          <Image src={post.image.src} alt="" fill priority sizes="(min-width:1024px) 680px, 100vw" className="object-cover" />
-        ) : (
-          <span className="bg-hero absolute inset-0 grid place-items-center p-10 text-center font-serif text-2xl leading-snug text-white/90">{post.title}</span>
-        )}
-      </Link>
-      <div className="flex flex-col justify-center p-7 sm:p-10">
-        <div>
-          <Eyebrow>Featured article</Eyebrow>
-        </div>
-        <h2 className="font-serif text-3xl leading-tight font-medium text-navy sm:text-4xl">
-          <Link href={href} className="hover:text-teal-dark">{post.title}</Link>
-        </h2>
-        <p className="mt-4 line-clamp-4 text-lg leading-relaxed text-slate-600">{post.excerpt}</p>
-        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
-          {category && (
-            <Link href={`/blog/category/${category.slug}`} className="font-bold tracking-wide text-teal-dark uppercase hover:underline">{category.name}</Link>
-          )}
-          {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
-          <span>By {post.author}</span>
-        </p>
-        <div className="mt-7">
-          <LinkButton href={href}>Read More</LinkButton>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export function ArticleGrid({ posts }: { posts: ArticleCard[] }) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((p) => (
-        <li key={p.slug} className="reveal"><BlogCard post={p} detailed /></li>
+      {posts.map((p, i) => (
+        // The first row is visible straight away, so its pictures load immediately.
+        <li key={p.slug} className={i < 3 ? "" : "reveal"}><BlogCard post={p} detailed eager={i < 3} /></li>
       ))}
     </ul>
   );
